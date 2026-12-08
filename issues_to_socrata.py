@@ -126,7 +126,7 @@ def main(args):
         SOCRATA_APP_TOKEN,
         username=SOCRATA_API_KEY_ID,
         password=SOCRATA_API_KEY_SECRET,
-        timeout=60,
+        timeout=300,
     )
 
     logging.info(f"Uploading to Socrata...")
@@ -137,7 +137,8 @@ def main(args):
             # completely replace dataset to ensure deleted issues are flushed
             client.replace(SOCRATA_RESOURCE_ID, issues)
             first_chunk = False
-        client.upsert(SOCRATA_RESOURCE_ID, issues)
+        else:
+            client.upsert(SOCRATA_RESOURCE_ID, issues)
         count_processed += len(chunk)
         logging.info(f"{count_processed} processed of {len(issues)}")
     logging.info(f"Done uploading issues to Socrata")
