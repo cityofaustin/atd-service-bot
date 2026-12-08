@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
+"""
+Deprecated as of October 2026
 
-"""Create or update "Index" issues in the DTS Portal from Github.
+Create or update "Index" issues in the DTS Portal from Github.
 
 We use the DTS portal to track our project (aka "Index" issue) scoring. This
 script keeps the issue titles in the DTS portal in sync with Github by fetching these
